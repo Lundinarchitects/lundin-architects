@@ -4,9 +4,8 @@ category: Residential
 status: Completed
 services: ["Lake Homes & Cabins"]
 order: 60
-cover: /images/projects/bone-lake-family-retreat/15.jpg
+cover: /images/projects/bone-lake-family-retreat/01.jpg
 gallery:
-  - /images/projects/bone-lake-family-retreat/01.jpg
   - /images/projects/bone-lake-family-retreat/02.jpg
   - /images/projects/bone-lake-family-retreat/03.jpg
   - /images/projects/bone-lake-family-retreat/04.jpg
@@ -20,6 +19,7 @@ gallery:
   - /images/projects/bone-lake-family-retreat/12.jpg
   - /images/projects/bone-lake-family-retreat/13.jpg
   - /images/projects/bone-lake-family-retreat/14.jpg
+  - /images/projects/bone-lake-family-retreat/15.jpg
   - /images/projects/bone-lake-family-retreat/16.jpg
   - /images/projects/bone-lake-family-retreat/17.jpg
   - /images/projects/bone-lake-family-retreat/18.jpg
