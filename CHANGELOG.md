@@ -20,3 +20,8 @@
 **Launch-day items from the audit**
 - Google Business Profile exists: update its website link and add project photos.
 - Submit sitemap in Google Search Console; turn on visitor stats.
+
+## 2026-12-28 · About page trimmed
+- Kept: headline, portrait, one short paragraph, the closing line.
+- New: four award cards (Young Architects Citation, Honor Award, RAVE Award, 40 Under 40; no years) and a "Work featured in" row of publications.
+- Removed: Our Approach, Guiding Principles and the long Experience & Recognition text (still in git history if wanted back).

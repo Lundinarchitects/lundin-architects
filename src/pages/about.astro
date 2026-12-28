@@ -2,49 +2,39 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 ---
-<Base fullTitle="About Rick Lundin, AIA | Lundin Architects, Minneapolis" description="Lundin Architects is a Minneapolis architecture practice led by Richard C. Lundin, AIA, with more than 30 years designing distinctive homes and places.">
+<Base
+  fullTitle="About Rick Lundin, AIA | Lundin Architects, Minneapolis"
+  description="Lundin Architects is a Minneapolis architecture practice led by Richard C. Lundin, AIA, with more than 30 years designing distinctive homes and places."
+>
   <section class="about-head">
     <div class="eyebrow">About Lundin Architects</div>
     <h1>{site.aboutHeadline}</h1>
   </section>
 
-  <div class="two-col about-intro">
-    <div>
-      {site.portrait
-        ? <img class="portrait" src={site.portrait} alt={site.principal} />
-        : <div class="ph" style="aspect-ratio:4/5;">Portrait coming soon</div>}
-    </div>
-    <div class="prose">
-      {site.aboutIntro.map((p) => <p>{p}</p>)}
-    </div>
+  <div class="about-intro">
+    {site.portrait
+      ? <img class="portrait" src={site.portrait} alt={`${site.principal}, principal of Lundin Architects`} />
+      : <div class="ph portrait-ph">Portrait coming soon</div>}
+    <p class="summary">{site.aboutIntro}</p>
   </div>
 
-  <section class="section two-col">
-    <div><div class="eyebrow">Our approach</div></div>
-    <div class="prose">
-      {site.approach.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
-
   <section class="section">
-    <div class="eyebrow">Guiding principles</div>
-    <div class="principles">
-      {site.principles.map((p, i) => (
-        <div class="principle">
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{p.title}</h3>
-          <p class="muted">{p.text}</p>
-        </div>
+    <div class="eyebrow">Recognition</div>
+    <ul class="awards">
+      {site.awards.map((a) => (
+        <li class="award">
+          <span class="award-name">{a.name}</span>
+          <span class="award-from">{a.from}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <section class="section two-col">
-    <div><div class="eyebrow">Experience &amp; recognition</div></div>
-    <div class="prose">
-      {site.experience.map((p) => <p>{p}</p>)}
-      <p>{site.experienceClosing}</p>
-    </div>
+  <section class="section press">
+    <div class="eyebrow">Work featured in</div>
+    <ul class="publications">
+      {site.publications.map((p) => <li>{p}</li>)}
+    </ul>
   </section>
 
   <section class="section closing">
@@ -56,17 +46,37 @@ import site from '../data/site.json';
 <style>
   .about-head { padding: 2.5rem 0 2.5rem; }
   .about-head h1 { max-width: 20ch; }
-  .about-intro { padding-bottom: 4.5rem; }
+
+  .about-intro { display: grid; gap: 2.5rem; align-items: start; padding-bottom: 4.5rem; }
+  @media (min-width: 860px) { .about-intro { grid-template-columns: 240px 1fr; gap: 5rem; } }
   .portrait { width: 100%; max-width: 240px; filter: grayscale(1); }
-  .prose p { max-width: 62ch; }
-  .principles { display: grid; gap: 2.5rem 3rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-  .principle .num { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
-  .principle h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
-  .principle p { font-size: 0.95rem; margin: 0; }
+  .portrait-ph { aspect-ratio: 4 / 5; max-width: 240px; }
+  .summary { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 38ch; margin: 0; }
+
+  /* Awards: one card each, thin green line on top */
+  .awards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(4, 1fr); }
+  .award {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem;
+    min-height: 200px; padding: 1.6rem 1.5rem 1.4rem;
+    background: #f6f6f4; border-top: 2px solid var(--green);
+  }
+  .award-name { font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.2; letter-spacing: -0.015em; }
+  .award-from { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+  /* Publications: one quiet row of names */
+  .publications { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2.75rem; }
+  .publications li { font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: -0.01em; color: #333; }
+
   .closing { padding-bottom: 2rem; }
   .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; }
+
+  @media (max-width: 1000px) { .awards { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 700px) {
     .about-head { padding: 1.25rem 0 1.5rem; }
     .about-intro { padding-bottom: 2.5rem; gap: 1.5rem; }
+    .portrait { max-width: 180px; }
+    .award { min-height: 160px; gap: 1.75rem; padding: 1.25rem 1.1rem 1.1rem; }
+    .publications { gap: 0.5rem 1.75rem; }
   }
+  @media (max-width: 420px) { .awards { grid-template-columns: 1fr; } .award { min-height: 0; } }
 </style>

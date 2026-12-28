@@ -18,50 +18,32 @@
   ],
   "statement": "We believe great architecture doesn’t simply sit on a site. It belongs to it.",
   "aboutHeadline": "Thoughtful Architecture. Meaningful Places.",
-  "aboutIntro": [
-    "Lundin Architects is a Minneapolis-based architecture practice led by Richard C. Lundin, AIA. With more than 30 years of professional experience, Rick brings a thoughtful, collaborative, and resourceful approach to the design of distinctive residential and commercial environments.",
-    "We believe the best architecture begins with understanding. Understanding the people who will inhabit a space, the qualities and opportunities of a particular site, and the aspirations that bring a project to life. Every client, every property, and every project presents a different set of possibilities. Our role is to recognize those opportunities and translate them into thoughtful design solutions that are both meaningful and enduring.",
-    "Our work is grounded in the belief that architecture should respond to its surroundings rather than simply occupy them. We look for ways to realize the inherent value of a site — its landscape, topography, light, views, and natural character — while creating a strong connection between interior and exterior spaces. Through the careful use of materials, proportion, light, and spatial relationships, we seek to create places that feel authentic to their setting and personal to the people who live and work in them."
-  ],
-  "approach": [
-    "Every project begins with listening. We value the knowledge our clients bring to the process and believe their ideas, experiences, and priorities are essential to a successful outcome. We ask questions, explore possibilities, and challenge assumptions to discover solutions that may not be immediately apparent.",
-    "Design is an exploratory process, and collaboration is central to how we work. We bring together the right creative professionals, consultants, and construction partners to address the unique demands of each project. We believe good ideas are strengthened through open dialogue and that the best results come from balancing design vision with practical considerations.",
-    "We also recognize that budgets are real. Thoughtful design is not about spending more; it is about making informed decisions, understanding priorities, and getting the greatest value from the resources available. We work to align the vision with the realities of construction so that design quality and responsible investment remain part of the same conversation.",
-    "Ultimately, it is our clients’ project. Our responsibility is to guide the process, bring design insight and experience to the table, and help them realize a result that reflects who they are and how they want to live."
-  ],
-  "principles": [
+  "aboutIntro": "Lundin Architects is a Minneapolis-based architecture practice led by Richard C. Lundin, AIA. With more than 30 years of professional experience, Rick brings a thoughtful, collaborative, and resourceful approach to the design of distinctive residential and commercial environments, beginning with the people who will live and work there and the inherent value of each site.",
+  "awards": [
     {
-      "title": "Listen First.",
-      "text": "The best solutions begin with understanding our clients, their aspirations, and the opportunities and limitations of each project."
+      "name": "Young Architects Citation",
+      "from": "AIA Minnesota"
     },
     {
-      "title": "Design with Purpose.",
-      "text": "We believe creativity is most meaningful when it responds to a clear purpose, the character of a place, and the needs of the people who use it."
+      "name": "Honor Award",
+      "from": "AIA Minnesota"
     },
     {
-      "title": "Collaborate Generously.",
-      "text": "We know when to lead, when to listen, and when the best answer comes from working together."
+      "name": "Residential Architects Vision and Excellence (RAVE) Award",
+      "from": "MSAIA"
     },
     {
-      "title": "Respect the Investment.",
-      "text": "We recognize the realities of budgets and construction. Our goal is to make thoughtful decisions that maximize the value of every project."
-    },
-    {
-      "title": "Embrace Individuality.",
-      "text": "There is no single architectural style or solution that is right for everyone. Each project should reflect its own circumstances, character, and people."
-    },
-    {
-      "title": "Make the Process Enjoyable.",
-      "text": "Creating something meaningful should be an engaging and rewarding experience. We believe curiosity, openness, and a sense of possibility make better projects."
+      "name": "40 Under 40",
+      "from": "Minneapolis–St. Paul Business Journal"
     }
   ],
-  "experience": [
-    "Richard C. Lundin, AIA, has more than three decades of experience in architecture, including leadership roles in the establishment and direction of several professional practices. He founded Lundin Architects in 2009, building on earlier experience as a founding principal of 3 Studios, Inc. (formerly CONstruct Architects), and professional work with Meyer, Scherer & Rockcastle Architects and RSP Architects.",
-    "Rick is a member of the American Institute of Architects and a registered architect in Minnesota and Wisconsin. He earned his Bachelor of Architecture with Distinction from the University of Minnesota’s College of Architecture and Landscape Architecture, where he received the Honors Thesis Award.",
-    "His work and professional contributions have received recognition from the American Institute of Architects Minnesota, the Minneapolis–St. Paul Business Journal, and the architectural and design publishing community. Honors include the AIA Minnesota Young Architects Citation, the AIA Minnesota Honor Award, the MSAIA Residential Architects Vision and Excellence (RAVE) Award, and recognition as one of the Minneapolis–St. Paul Business Journal’s 40 Under 40.",
-    "Projects and client stories have been featured in publications including Architecture Minnesota, Midwest Home, Home Magazine, Trends, and Minneapolis–St. Paul Magazine, among others."
+  "publications": [
+    "Architecture Minnesota",
+    "Midwest Home",
+    "Home Magazine",
+    "Trends",
+    "Minneapolis–St. Paul Magazine"
   ],
-  "experienceClosing": "At Lundin Architects, experience is not simply measured in years. It is reflected in the ability to listen carefully, see opportunities others may overlook, bring the right people together, and guide a project from its earliest ideas to its completed form.",
   "contactHeadline": "Every project begins with listening.",
   "contactText": "We value the knowledge our clients bring to the process and believe their ideas, experiences, and priorities are essential to a successful outcome. Tell us about your site, your plans, and how you want to live.",
   "contactPhotos": [
