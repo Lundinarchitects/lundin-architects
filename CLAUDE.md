@@ -25,6 +25,7 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 ## Rules
 - The site owner (Rick) edits content through Pages CMS. Keep the content model simple and don't add required fields without updating `.pages.yml`.
 - Residential work leads; commercial work stays available but less prominent.
+- Projects page with no filter: new homes, then remodels (services include "Additions & Remodeling"), then commercial, then "In progress" last; `order` sorts within each group.
 - Projects with no photos must still render (placeholders are built in).
 - Project pages: desktop (>700px) uses the original layout — large main photo, text, then photo grid. Phones (≤700px) use the swipe slider with dots.
 - Project slider on phones: landscape photos crop to fill a 4:3 frame; portrait photos (detected at build time) are never cropped.
