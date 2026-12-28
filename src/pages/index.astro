@@ -36,15 +36,7 @@ const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
   </a>
   <p class="hero-caption phone-only">{featured.data.title} <span class="muted">· {featured.data.category}</span></p>
 
-  <section class="intro">
-    <p class="statement">{site.statement}</p>
-    <div class="intro-text">
-      {site.homeIntro.map((p) => <p>{p}</p>)}
-      <p class="more"><a href="/about">About the studio <span class="arrow">→</span></a></p>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section first">
     <div class="eyebrow">Selected residential work</div>
     <div class="grid">
       {selected.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
@@ -86,18 +78,13 @@ const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
     bottom: 2.75rem; color: #fff; font-size: 0.82rem; text-shadow: 0 1px 4px rgba(0,0,0,0.55);
   }
 
-  /* Intro copy */
-  .intro { display: grid; gap: 2rem; padding: 5rem 0 4.5rem; }
-  @media (min-width: 900px) { .intro { grid-template-columns: 5fr 7fr; gap: 6rem; } }
-  .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; margin: 0; max-width: 18ch; }
-  .intro-text p { color: #333; }
-  .intro-text .more { margin-top: 1.5rem; }
+  .section.first { border-top: none; }
 
   @media (max-width: 700px) {
     .hero-big { margin: 0; height: auto; min-height: 0; max-height: none; }
     .hero-big img { aspect-ratio: 16 / 9; height: auto; }
     .hero-big::after { display: none; }
     .hero-caption { margin: 0.75rem 0 0; font-size: 0.9rem; }
-    .intro { padding: 2.5rem 0 2rem; }
+    .section.first { padding-top: 2rem; }
   }
 </style>

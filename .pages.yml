@@ -67,7 +67,6 @@ content:
       - { name: address, label: Address, type: string }
       - { name: principal, label: Principal, type: string }
       - { name: portrait, label: Portrait photo, type: image }
-      - { name: homeIntro, label: Home page intro (one paragraph per item), type: text, list: true }
       - { name: statement, label: "Statement (shown large on Home and About)", type: text }
       - { name: aboutHeadline, label: About page headline, type: string }
       - { name: aboutIntro, label: About intro (one paragraph per item), type: text, list: true }
