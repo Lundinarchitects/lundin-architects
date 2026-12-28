@@ -49,3 +49,4 @@
 - Bone Lake Family Retreat (order 60) and Modern on a Narrow Lake Lot (order 70, now categorized Residential) replace Modern Residence (now 80) and Lake Washington Home (now 85) in the home page's selected work.
 - Modern on a Narrow Lake Lot marked Completed (was "In progress").
 - Bone Lake Family Retreat main photo back to the dusk view (photo 005).
+- Home six now: Red Cedar Lake Home (also the big photo), Velero Azul, Prairie Residence, Ridgeview Midcentury, Bone Lake Family Retreat, Modern on a Narrow Lake Lot. Nordic Balsam Lake Cabin moved to order 75 (off the home page, still on Projects).

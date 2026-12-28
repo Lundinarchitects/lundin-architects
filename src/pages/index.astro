@@ -9,7 +9,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 const featured = all.find((p) => p.data.featured) ?? all[0];
 // Residential work leads on the home page.
 const selected = all
-  .filter((p) => p.id !== featured.id && p.data.category === 'Residential')
+  .filter((p) => p.data.category === 'Residential')
   .slice(0, 6);
 const heroImg = featured.data.cover ?? featured.data.gallery[0];
 // Desktop photo headline breaks before its last two words: "Architecture Rooted / in Place."
