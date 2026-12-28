@@ -22,6 +22,7 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 - Project slider on phones: landscape photos crop to fill a 4:3 frame; portrait photos (detected at build time) are never cropped.
 - Old WordPress URLs (`/project/<slug>/`, `/about-us/`, `/contact-us/`) redirect via `astro.config.mjs`. Keep them.
 - Sitemap: `@astrojs/sitemap` writes `/sitemap-index.xml` at build (old redirect URLs and 404 filtered out in `astro.config.mjs`); `public/robots.txt` points to it. New projects are included automatically.
+- Copy theme (Dec 2026): "Architecture Rooted in Place. Designed for Living." All firm copy lives in `src/data/site.json`, from Rick's Dec 2026 document.
 - Link previews use `public/og-image.jpg` (1200x630: Red Cedar Lake Home + LA logo, bottom left) on every page; tags live in `src/layouts/Base.astro`.
 - Photos are optimized at build time (`scripts/optimize-images.mjs`): rotate, max 2000px, recompress. Never ask Rick to resize photos.
 - Run `npm run build` before committing to confirm it builds.

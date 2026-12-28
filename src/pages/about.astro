@@ -2,56 +2,71 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 ---
-<Base title="About">
-  <h1>About</h1>
-  <div class="two-col" style="margin-top:2rem;">
+<Base title="About" description={site.aboutIntro[0]}>
+  <section class="about-head">
+    <div class="eyebrow">About Lundin Architects</div>
+    <h1>{site.aboutHeadline}</h1>
+  </section>
+
+  <div class="two-col about-intro">
     <div>
       {site.portrait
-        ? <img src={site.portrait} alt={site.principal} style="width:100%; max-width:240px; filter:grayscale(1);" />
+        ? <img class="portrait" src={site.portrait} alt={site.principal} />
         : <div class="ph" style="aspect-ratio:4/5;">Portrait coming soon</div>}
     </div>
-    <div>
-      <p style="font-size:1.25rem;">{site.aboutIntro}</p>
-      <p class="muted">{site.aboutRecognition}</p>
-      <p class="muted">{site.practice}</p>
+    <div class="prose">
+      {site.aboutIntro.map((p) => <p>{p}</p>)}
     </div>
   </div>
 
-  <section class="section">
-    <div class="eyebrow">Approach</div>
-    <div class="grid">
-      {site.approach.map((a) => <div><h3>{a.title}</h3><p class="muted">{a.text}</p></div>)}
+  <section class="section two-col">
+    <div><div class="eyebrow">Our approach</div></div>
+    <div class="prose">
+      {site.approach.map((p) => <p>{p}</p>)}
     </div>
   </section>
 
   <section class="section">
     <div class="eyebrow">Guiding principles</div>
-    <ul class="list" style="font-size:1.25rem;">
-      {site.principles.map((p) => <li>{p}</li>)}
-    </ul>
+    <div class="principles">
+      {site.principles.map((p, i) => (
+        <div class="principle">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.text}</p>
+        </div>
+      ))}
+    </div>
   </section>
 
   <section class="section two-col">
-    <div>
-      <div class="eyebrow">Credentials</div>
-      <ul class="list">{site.credentials.map((c) => <li>{c}</li>)}</ul>
-      <div class="eyebrow" style="margin-top:2rem;">Experience</div>
-      <ul class="list">
-        {site.experience.map((e) => <li><span class="muted">{e.years}</span><br />{e.role}</li>)}
-      </ul>
-    </div>
-    <div>
-      <div class="eyebrow">Recognition</div>
-      <ul class="list">{site.honors.map((h) => <li>{h}</li>)}</ul>
-      <div class="eyebrow" style="margin-top:2rem;">Published in</div>
-      <p class="muted">{site.publications}</p>
-      <div class="eyebrow" style="margin-top:2rem;">Community</div>
-      <ul class="list">{site.community.map((c) => <li>{c}</li>)}</ul>
+    <div><div class="eyebrow">Experience &amp; recognition</div></div>
+    <div class="prose">
+      {site.experience.map((p) => <p>{p}</p>)}
+      <p>{site.experienceClosing}</p>
     </div>
   </section>
 
-  <section class="section">
-    <p style="font-size:1.25rem;">{site.closing}</p>
-    <p><a href="/contact">Begin your own story →</a></p>
+  <section class="section closing">
+    <p class="statement">{site.statement}</p>
+    <p class="more"><a href="/contact">Start a conversation <span class="arrow">→</span></a></p>
   </section>
 </Base>
+
+<style>
+  .about-head { padding: 2.5rem 0 2.5rem; }
+  .about-head h1 { max-width: 20ch; }
+  .about-intro { padding-bottom: 4.5rem; }
+  .portrait { width: 100%; max-width: 240px; filter: grayscale(1); }
+  .prose p { max-width: 62ch; }
+  .principles { display: grid; gap: 2.5rem 3rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .principle .num { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .principle h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .principle p { font-size: 0.95rem; margin: 0; }
+  .closing { padding-bottom: 2rem; }
+  .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; }
+  @media (max-width: 700px) {
+    .about-head { padding: 1.25rem 0 1.5rem; }
+    .about-intro { padding-bottom: 2.5rem; gap: 1.5rem; }
+  }
+</style>

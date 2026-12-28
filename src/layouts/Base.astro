@@ -7,7 +7,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const defaultDescription = `${site.tagline} ${site.legalName}, the Minneapolis architecture studio of ${site.principal}.`;
+const defaultDescription = `${site.tagline} ${site.taglineSub} ${site.legalName}, the Minneapolis architecture studio of ${site.principal}.`;
 const { title, description = defaultDescription } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname;

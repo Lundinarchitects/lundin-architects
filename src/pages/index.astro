@@ -13,15 +13,31 @@ const selected = all
 const heroImg = featured.data.cover ?? featured.data.gallery[0];
 ---
 <Base>
-  <section class="hero">
+  <!-- Phones: headline above the photo -->
+  <section class="hero phone-only">
     <div class="hero-text">
       <h1>{site.tagline}</h1>
-      <p class="muted">{site.principal} · Minneapolis, MN</p>
+      <p class="muted">{site.taglineSub}</p>
     </div>
-    <a class="hero-img" href={`/projects/${featured.id}`}>
-      {heroImg ? <img src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
-      <span class="hero-caption">{featured.data.title} <span class="muted">· {featured.data.category}</span></span>
-    </a>
+  </section>
+
+  <!-- Large photo. On desktop the headline sits small on top of it, bottom left. -->
+  <a class="hero-big" href={`/projects/${featured.id}`} aria-label={`${featured.data.title} project`}>
+    {heroImg ? <img src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
+    <div class="hero-overlay desktop-only">
+      <h1>{site.tagline}</h1>
+      <p>{site.taglineSub}</p>
+    </div>
+    <span class="hero-project desktop-only">{featured.data.title} <span class="arrow">→</span></span>
+  </a>
+  <p class="hero-caption phone-only">{featured.data.title} <span class="muted">· {featured.data.category}</span></p>
+
+  <section class="intro">
+    <p class="statement">{site.statement}</p>
+    <div class="intro-text">
+      {site.homeIntro.map((p) => <p>{p}</p>)}
+      <p class="more"><a href="/about">About the studio <span class="arrow">→</span></a></p>
+    </div>
   </section>
 
   <section class="section">
@@ -32,3 +48,51 @@ const heroImg = featured.data.cover ?? featured.data.gallery[0];
     <p class="more"><a href="/projects">All projects <span class="arrow">→</span></a></p>
   </section>
 </Base>
+
+<style>
+  /* Full-width photo under the header */
+  .hero-big {
+    position: relative; display: block; overflow: hidden;
+    margin: 0 calc(50% - 50vw);
+    height: calc(100vh - 100px); min-height: 520px; max-height: 1100px;
+    background: var(--placeholder);
+  }
+  .hero-big img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  /* Soft dark glow behind the text, bottom left, so small white type always reads */
+  .hero-big::after {
+    content: ''; position: absolute; left: -15%; bottom: -35%; width: 75%; height: 85%; pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0) 72%);
+  }
+  .hero-overlay {
+    position: absolute; z-index: 2; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+    bottom: 2.75rem; color: #fff;
+  }
+  .hero-overlay h1 {
+    color: #fff; margin: 0 0 0.35rem; font-size: clamp(1.4rem, 2vw, 1.9rem);
+    font-weight: 400; letter-spacing: -0.015em;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 4px 18px rgba(0,0,0,0.35);
+  }
+  .hero-overlay p {
+    margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.88);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .hero-project {
+    position: absolute; z-index: 2; right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+    bottom: 2.75rem; color: #fff; font-size: 0.82rem; text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+  }
+
+  /* Intro copy */
+  .intro { display: grid; gap: 2rem; padding: 5rem 0 4.5rem; }
+  @media (min-width: 900px) { .intro { grid-template-columns: 5fr 7fr; gap: 6rem; } }
+  .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; margin: 0; max-width: 18ch; }
+  .intro-text p { color: #333; }
+  .intro-text .more { margin-top: 1.5rem; }
+
+  @media (max-width: 700px) {
+    .hero-big { margin: 0; height: auto; min-height: 0; max-height: none; }
+    .hero-big img { aspect-ratio: 16 / 9; height: auto; }
+    .hero-big::after { display: none; }
+    .hero-caption { margin: 0.75rem 0 0; font-size: 0.9rem; }
+    .intro { padding: 2.5rem 0 2rem; }
+  }
+</style>

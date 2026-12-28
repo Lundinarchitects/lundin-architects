@@ -53,7 +53,7 @@ content:
       - { name: body, label: Description, type: rich-text }
 
   - name: site
-    label: Firm info (About & Contact)
+    label: Firm info (Home, About & Contact)
     type: file
     path: src/data/site.json
     format: json
@@ -61,34 +61,26 @@ content:
       - { name: name, label: Firm name, type: string }
       - { name: legalName, label: Legal name, type: string }
       - { name: tagline, label: Home page headline, type: string }
+      - { name: taglineSub, label: Home page subheading, type: string }
       - { name: phone, label: Phone, type: string }
       - { name: email, label: Email, type: string }
       - { name: address, label: Address, type: string }
       - { name: principal, label: Principal, type: string }
       - { name: portrait, label: Portrait photo, type: image }
-      - { name: aboutIntro, label: About intro, type: text }
-      - { name: aboutRecognition, label: About recognition line, type: text }
-      - { name: practice, label: Practice paragraph, type: text }
-      - { name: closing, label: Closing line, type: text }
+      - { name: homeIntro, label: Home page intro (one paragraph per item), type: text, list: true }
+      - { name: statement, label: "Statement (shown large on Home and About)", type: text }
+      - { name: aboutHeadline, label: About page headline, type: string }
+      - { name: aboutIntro, label: About intro (one paragraph per item), type: text, list: true }
+      - { name: approach, label: Our approach (one paragraph per item), type: text, list: true }
+      - name: principles
+        label: Guiding principles
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - { name: experience, label: Experience & recognition (one paragraph per item), type: text, list: true }
+      - { name: experienceClosing, label: Experience closing line, type: text }
       - { name: contactHeadline, label: Contact page headline, type: string }
       - { name: contactText, label: Contact page paragraph, type: text }
       - { name: contactPhotos, label: "Contact page photos (fade from one to the next)", type: image, list: true }
-      - name: approach
-        label: Approach
-        type: object
-        list: true
-        fields:
-          - { name: title, type: string }
-          - { name: text, type: text }
-      - { name: principles, label: Principles, type: string, list: true }
-      - { name: credentials, label: Credentials, type: string, list: true }
-      - name: experience
-        label: Experience
-        type: object
-        list: true
-        fields:
-          - { name: years, type: string }
-          - { name: role, type: string }
-      - { name: honors, label: Honors, type: string, list: true }
-      - { name: publications, label: Published in, type: text }
-      - { name: community, label: Community, type: string, list: true }
