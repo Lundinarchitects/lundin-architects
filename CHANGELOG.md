@@ -39,3 +39,8 @@
 ## 2026-12-28 · Bone Lake Family Retreat photos; awards listed individually
 - Bone Lake Family Retreat: 36 finished photos replace the rendering and construction shots; status Completed, category Residential; cover is the fall lakeside view (photo 045). Description is "Coming soon." until Rick writes it (Google gets a general line meanwhile). Photo descriptions written for all 36.
 - About: each award listed on its own with its logo, name and who gave it.
+
+## 2026-12-28 · The Entertaining Kitchen; About wording
+- New project: The Entertaining Kitchen (Residential, Completed, Additions & Remodeling), 11 photos with descriptions, text from Rick. Credits: Contractor Caritas Builder Inc., Photo Stylist Jhna Lundin, Photographer Andrew Stoup Photography (spellings as given; confirm).
+- About: "We believe" removed. Closing line now "The best architecture doesn't simply sit on a site. It belongs to it."; intro paragraph now starts "The best architecture begins with understanding."
+- Project pages: a "Coming soon." description no longer becomes the Google description.
