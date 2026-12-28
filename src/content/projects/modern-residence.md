@@ -3,7 +3,7 @@ title: "Modern Residence"
 category: Residential
 status: Completed
 services: ["Additions & Remodeling"]
-order: 60
+order: 80
 cover: /images/projects/modern-residence/01.jpg
 gallery:
   - /images/projects/modern-residence/02.jpg

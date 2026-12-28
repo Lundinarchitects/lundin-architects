@@ -44,3 +44,7 @@
 - New project: The Entertaining Kitchen (Residential, Completed, Additions & Remodeling), 11 photos with descriptions, text from Rick. Credits: Contractor Caritas Builder Inc., Photo Stylist Jhna Lundin, Photographer Andrew Stoup Photography (spellings as given; confirm).
 - About: "We believe" removed. Closing line now "The best architecture doesn't simply sit on a site. It belongs to it."; intro paragraph now starts "The best architecture begins with understanding."
 - Project pages: a "Coming soon." description no longer becomes the Google description.
+
+## 2026-12-28 · Home page six
+- Bone Lake Family Retreat (order 60) and Modern on a Narrow Lake Lot (order 70, now categorized Residential) replace Modern Residence (now 80) and Lake Washington Home (now 85) in the home page's selected work.
+- Needs Rick's OK: Modern on a Narrow Lake Lot is still marked "In progress".

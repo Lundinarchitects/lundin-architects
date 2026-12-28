@@ -2,7 +2,7 @@
 title: "Lake Washington Home"
 category: Residential
 status: Completed
-order: 70
+order: 85
 cover: /images/projects/lake-washington-home/03.jpg
 gallery:
   - /images/projects/lake-washington-home/01.jpg

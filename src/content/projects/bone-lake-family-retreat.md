@@ -3,7 +3,7 @@ title: "Bone Lake Family Retreat"
 category: Residential
 status: Completed
 services: ["Lake Homes & Cabins"]
-order: 270
+order: 60
 cover: /images/projects/bone-lake-family-retreat/15.jpg
 gallery:
   - /images/projects/bone-lake-family-retreat/01.jpg
