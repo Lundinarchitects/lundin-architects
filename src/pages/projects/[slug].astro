@@ -53,7 +53,9 @@ const clip = (t: string, n = 155) => {
   // end on a full sentence when one fits, otherwise trail off
   return lastStop > 80 ? cut.slice(0, lastStop + 1) : /[.!?]$/.test(cut) ? cut : cut + '…';
 };
-const seoDescription = body
+// Placeholder text such as "Coming soon." shouldn't become the Google description
+const real = body && !/^coming soon\.?$/i.test(body);
+const seoDescription = real
   ? clip(body)
   : `${d.title}, ${(d.category ?? 'an architecture').toLowerCase()} project by Lundin Architects, a Minneapolis architecture practice working across Minnesota and Wisconsin.`;
 ---

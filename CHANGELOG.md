@@ -35,3 +35,7 @@
 - Recognition grouped by who gave the award, each with a round logo: AIA Minnesota (Young Architects Citation, Honor Award, RAVE Award), Minneapolis–St. Paul Business Journal (40 Under 40), Star Tribune (Home of the Month Award).
 - "Featured in" lists all 14 publications from the old site.
 - Needs Rick's OK: Star Tribune Home of the Month Award (not on the old site). Old-site awards not shown yet: second Honor Award (Schall Residence 1993), Metal Architecture Honorable Mention 2000, Honors Thesis Award (U of M), Evanston Public Library competition runner-up 1991.
+
+## 2026-12-28 · Bone Lake Family Retreat photos; awards listed individually
+- Bone Lake Family Retreat: 36 finished photos replace the rendering and construction shots; status Completed, category Residential; cover is the fall lakeside view (photo 045). Description is "Coming soon." until Rick writes it (Google gets a general line meanwhile). Photo descriptions written for all 36.
+- About: each award listed on its own with its logo, name and who gave it.
