@@ -65,16 +65,17 @@ const heroImg = featured.data.cover ?? featured.data.gallery[0];
   }
   .hero-overlay {
     position: absolute; z-index: 2; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
-    bottom: 2.75rem; color: #fff;
+    bottom: 3.25rem; color: #fff;
   }
   .hero-overlay h1 {
-    color: #fff; margin: 0 0 0.35rem; font-size: clamp(1.4rem, 2vw, 1.9rem);
-    font-weight: 400; letter-spacing: -0.015em;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 4px 18px rgba(0,0,0,0.35);
+    color: #fff; margin: 0 0 0.45rem; font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+    font-weight: 400; letter-spacing: -0.025em; line-height: 1.05;
+    /* strong, layered shadow so the white type holds up over any part of the photo */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.75), 0 8px 28px rgba(0,0,0,0.65), 0 16px 60px rgba(0,0,0,0.5);
   }
   .hero-overlay p {
-    margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.88);
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    margin: 0; font-size: clamp(1rem, 1.2vw, 1.2rem); color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 3px 12px rgba(0,0,0,0.7), 0 8px 30px rgba(0,0,0,0.5);
   }
   .hero-project {
     position: absolute; z-index: 2; right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
