@@ -13,6 +13,7 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 
 ## Design ("Gallery" direction, chosen Dec 2026)
 - White background, black type, photos carry the page. Font: Space Grotesk.
+- Optional dark mode (header toggle, light by default). Use the color variables in `global.css` for new styles so both themes work.
 - Keep the blue LA logo (`public/brand/la-mark.png`) unchanged.
 - Logo blue `#53AADE` is an accent only (logo, active nav underline, arrows, lightbox hover). Under 10% of any page; never backgrounds or large areas.
 

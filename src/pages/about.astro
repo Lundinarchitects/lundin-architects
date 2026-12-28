@@ -67,7 +67,7 @@ const initials = (s) => s.split(/[\s–-]+/).filter((w) => /^[A-Z]/.test(w)).map
   .portrait { width: 100%; max-width: 240px; filter: grayscale(1); }
   .portrait-ph { aspect-ratio: 4 / 5; max-width: 240px; }
   .intro-text { max-width: 44rem; }
-  .intro-text p { font-size: 1.05rem; line-height: 1.65; color: #333; margin: 0 0 1.2rem; }
+  .intro-text p { font-size: 1.05rem; line-height: 1.65; color: var(--body-soft); margin: 0 0 1.2rem; }
   .intro-text .lead { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--fg); margin-bottom: 1.75rem; }
 
   /* Label on the left, content on the right */
@@ -75,7 +75,7 @@ const initials = (s) => s.split(/[\s–-]+/).filter((w) => /^[A-Z]/.test(w)).map
   @media (min-width: 860px) { .split { grid-template-columns: 240px 1fr; gap: 5rem; } }
   .split h2.eyebrow { margin: 0.35rem 0 0; }
   .split-text { max-width: 44rem; }
-  .split-text p { font-size: 1.05rem; line-height: 1.65; color: #333; margin: 0 0 1.2rem; }
+  .split-text p { font-size: 1.05rem; line-height: 1.65; color: var(--body-soft); margin: 0 0 1.2rem; }
   .split-text p:last-child { margin-bottom: 0; }
 
   /* Recognition: grouped text columns */
@@ -83,7 +83,7 @@ const initials = (s) => s.split(/[\s–-]+/).filter((w) => /^[A-Z]/.test(w)).map
   .rec-logo { display: block; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; }
   .rec-logo[src*="star-tribune"] { box-shadow: inset 0 0 0 1px var(--line); outline: 1px solid var(--line); outline-offset: -1px; }
   .rec-logo-ph { width: 76px; }
-  .rec-logo-ph { border-radius: 50%; background: #f1f1ef; color: #888; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; letter-spacing: 0.04em; }
+  .rec-logo-ph { border-radius: 50%; background: var(--placeholder); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; letter-spacing: 0.04em; }
   .publications { list-style: none; padding: 0; margin: 0; columns: 3 200px; column-gap: 3rem; }
   .publications li { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.85rem; break-inside: avoid; }
   .award h3 { font-size: 1.1rem; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; margin: 0 0 0.4rem; max-width: 22ch; }

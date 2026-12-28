@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-28 · Optional dark mode
+- Sun/moon button in the header. Light stays the default; the choice is remembered in the visitor's browser.
+- Needs Rick's OK (the "Gallery" direction is a white background).
+
 ## 2026-12-28 · SEO pass (from the ChatGPT audit, decisions by Rick and Anders)
 **Done**
 - Home Google title "Lundin Architects | Residential Architect Minneapolis, MN" and description; unique titles and descriptions on every page.
