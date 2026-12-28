@@ -25,3 +25,7 @@
 - Kept: headline, portrait, one short paragraph, the closing line.
 - New: four award cards (Young Architects Citation, Honor Award, RAVE Award, 40 Under 40; no years) and a "Work featured in" row of publications.
 - Removed: Our Approach, Guiding Principles and the long Experience & Recognition text (still in git history if wanted back).
+
+## 2026-12-28 · Logo and accent changed to blue
+- LA logo recolored from green #99CC00 to blue #53AADE (header logo, square logo, link-preview image).
+- Every green accent on the site (nav underline, arrows, award lines, lightbox hover) now uses #53AADE.

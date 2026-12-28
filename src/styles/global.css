@@ -1,8 +1,8 @@
 /* Lundin Architects — "Gallery" direction.
-   90%+ black and white. The logo green is an accent only:
+   90%+ black and white. The logo blue (#53AADE) is an accent only:
    logo, active nav underline, arrows. Never backgrounds or large areas. */
 :root {
-  --green: #99cc00;
+  --accent: #53aade;
   --bg: #ffffff;
   --fg: #0a0a0a;
   --muted: #777777;
@@ -43,12 +43,12 @@ p { margin: 0 0 1em; max-width: 65ch; }
 .site-header nav { display: flex; gap: 2rem; font-size: 0.9rem; line-height: 1; }
 .site-header nav a { color: var(--muted); padding-bottom: 4px; border-bottom: 2px solid transparent; }
 .site-header nav a:hover { color: var(--fg); }
-.site-header nav a.active { color: var(--fg); border-bottom-color: var(--green); }
+.site-header nav a.active { color: var(--fg); border-bottom-color: var(--accent); }
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
 .section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
 .eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
-.arrow { color: var(--green); }
+.arrow { color: var(--accent); }
 .more { margin-top: 3rem; }
 
 /* Hero */
@@ -183,7 +183,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
   position: absolute; background: none; border: 0; font: inherit; font-size: 1.6rem;
   color: var(--fg); cursor: pointer; padding: 1rem;
 }
-.lightbox button:hover { color: var(--green); }
+.lightbox button:hover { color: var(--accent); }
 .lb-close { top: 1rem; right: 1.5rem; font-size: 2.2rem !important; }
 .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
@@ -228,7 +228,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
     padding: 0.9rem 0; border-bottom: 1px solid var(--line); line-height: 1.2;
   }
   .site-header nav a.active { border-bottom-color: var(--line); }
-  .site-header nav a.active::after { content: ' ●'; color: var(--green); font-size: 0.5em; vertical-align: middle; }
+  .site-header nav a.active::after { content: ' ●'; color: var(--accent); font-size: 0.5em; vertical-align: middle; }
 
   /* Tighter vertical rhythm */
   .hero { padding: 1.25rem 0 2rem; }
