@@ -11,6 +11,10 @@ const selected = all
   .filter((p) => p.id !== featured.id && p.data.category === 'Residential')
   .slice(0, 6);
 const heroImg = featured.data.cover ?? featured.data.gallery[0];
+// Desktop photo headline breaks before its last two words: "Architecture Rooted / in Place."
+const words = site.tagline.trim().split(/\s+/);
+const headLine1 = words.length > 3 ? words.slice(0, -2).join(' ') : site.tagline;
+const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
 ---
 <Base>
   <!-- Phones: headline above the photo -->
@@ -25,7 +29,7 @@ const heroImg = featured.data.cover ?? featured.data.gallery[0];
   <a class="hero-big" href={`/projects/${featured.id}`} aria-label={`${featured.data.title} project`}>
     {heroImg ? <img src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
     <div class="hero-overlay desktop-only">
-      <h1>{site.tagline}</h1>
+      <h1>{headLine1}{headLine2 && <><br />{headLine2}</>}</h1>
       <p>{site.taglineSub}</p>
     </div>
     <span class="hero-project desktop-only">{featured.data.title} <span class="arrow">→</span></span>
