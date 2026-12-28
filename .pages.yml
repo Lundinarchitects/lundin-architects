@@ -30,6 +30,12 @@ content:
         default: Completed
         options:
           values: [Completed, In progress]
+      - name: services
+        label: Show on the Services page under
+        type: select
+        options:
+          multiple: true
+          values: ["Custom Homes", "Lake Homes & Cabins", "Additions & Remodeling", "Commercial & Workplace"]
       - { name: location, label: Location, type: string }
       - { name: year, label: Year, type: string }
       - { name: featured, label: Feature on home page, type: boolean, default: false }
@@ -62,11 +68,16 @@ content:
       - { name: legalName, label: Legal name, type: string }
       - { name: tagline, label: Home page headline, type: string }
       - { name: taglineSub, label: Home page subheading, type: string }
+      - { name: homeIntroLine, label: Home page intro line (under the photo), type: text }
       - { name: phone, label: Phone, type: string }
       - { name: email, label: Email, type: string }
       - { name: address, label: Address, type: string }
       - { name: principal, label: Principal, type: string }
       - { name: portrait, label: Portrait photo, type: image }
+      - { name: seoTitle, label: Google title for the home page, type: string }
+      - { name: seoDescription, label: Google description for the home page, type: text }
+      - { name: serviceArea, label: Service area line (Contact page), type: string }
+      - { name: areaServed, label: States served (for Google), type: string, list: true }
       - { name: statement, label: "Statement (shown large on Home and About)", type: text }
       - { name: aboutHeadline, label: About page headline, type: string }
       - { name: aboutIntro, label: About intro (one paragraph per item), type: text, list: true }
@@ -83,3 +94,28 @@ content:
       - { name: contactHeadline, label: Contact page headline, type: string }
       - { name: contactText, label: Contact page paragraph, type: text }
       - { name: contactPhotos, label: "Contact page photos (fade from one to the next)", type: image, list: true }
+
+  - name: services
+    label: Services page
+    type: file
+    path: src/data/services.json
+    format: json
+    fields:
+      - { name: headline, label: Headline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Link name (no spaces, don't change)", type: string }
+          - { name: title, label: Title, type: string }
+          - { name: short, label: Short name for links, type: string }
+          - { name: text, label: Paragraphs, type: text, list: true }
+      - name: process
+        label: How we work
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Step, type: string }
+          - { name: text, label: Text, type: text }

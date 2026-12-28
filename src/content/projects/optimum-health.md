@@ -2,6 +2,7 @@
 title: "Optimum Health"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 110
 cover: /images/projects/optimum-health/01.jpg
 gallery:

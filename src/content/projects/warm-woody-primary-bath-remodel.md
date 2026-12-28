@@ -2,6 +2,7 @@
 title: "Warm Woody Primary Bath Remodel"
 category: Residential
 status: Completed
+services: ["Additions & Remodeling"]
 order: 140
 cover: /images/projects/warm-woody-primary-bath-remodel/01.jpg
 gallery:

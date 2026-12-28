@@ -9,6 +9,8 @@ const projects = defineCollection({
     title: z.string(),
     category: z.enum(['Residential', 'Commercial', 'Collaboration']).optional(),
     status: z.enum(['Completed', 'In progress']).default('Completed'),
+    // Which Services page sections list this project (titles from src/data/services.json)
+    services: z.array(z.string()).default([]),
     location: z.string().optional(),
     year: z.union([z.string(), z.number()]).optional(),
     featured: z.boolean().default(false),

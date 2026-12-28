@@ -2,6 +2,7 @@
 title: "Red Cedar Lake Home"
 category: Residential
 status: Completed
+services: ["Custom Homes", "Lake Homes & Cabins"]
 order: 10
 featured: true
 location: Red Cedar Lake

@@ -2,6 +2,7 @@
 title: "Korn Ferry International"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 90
 cover: /images/projects/korn-ferry-international/01.jpg
 gallery:

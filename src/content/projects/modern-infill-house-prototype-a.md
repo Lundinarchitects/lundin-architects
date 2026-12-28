@@ -1,6 +1,7 @@
 ---
 title: "Modern Infill House, Prototype A"
 status: In progress
+services: ["Custom Homes"]
 order: 240
 cover: /images/projects/modern-infill-house-prototype-a/01.jpg
 gallery:

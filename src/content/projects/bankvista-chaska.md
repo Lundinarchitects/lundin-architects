@@ -2,6 +2,7 @@
 title: "BankVista Chaska"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 220
 cover: /images/projects/bankvista-chaska/01.jpg
 gallery:

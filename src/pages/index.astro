@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import site from '../data/site.json';
+import { photoAlt } from '../lib/photos';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.find((p) => p.data.featured) ?? all[0];
@@ -27,7 +28,7 @@ const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
 
   <!-- Large photo. On desktop the headline sits small on top of it, bottom left. -->
   <a class="hero-big" href={`/projects/${featured.id}`} aria-label={`${featured.data.title} project`}>
-    {heroImg ? <img src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
+    {heroImg ? <img src={heroImg} alt={photoAlt(heroImg, featured.data.title)} /> : <div class="ph wide">Photo coming soon</div>}
     <div class="hero-overlay desktop-only">
       <h1>{headLine1}{headLine2 && <><br />{headLine2}</>}</h1>
       <p>{site.taglineSub}</p>
@@ -35,6 +36,8 @@ const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
     <span class="hero-project desktop-only">{featured.data.title} <span class="arrow">→</span></span>
   </a>
   <p class="hero-caption phone-only">{featured.data.title} <span class="muted">· {featured.data.category}</span></p>
+
+  <p class="home-intro">{site.homeIntroLine}</p>
 
   <section class="section first">
     <div class="eyebrow">Selected residential work</div>
@@ -78,13 +81,15 @@ const headLine2 = words.length > 3 ? words.slice(-2).join(' ') : '';
     bottom: 2.75rem; color: #fff; font-size: 0.82rem; text-shadow: 0 1px 4px rgba(0,0,0,0.55);
   }
 
-  .section.first { border-top: none; }
+  .home-intro { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 46ch; margin: 3.5rem 0 0; }
+  .section.first { border-top: none; padding-top: 3.5rem; }
 
   @media (max-width: 700px) {
     .hero-big { margin: 0; height: auto; min-height: 0; max-height: none; }
     .hero-big img { aspect-ratio: 16 / 9; height: auto; }
     .hero-big::after { display: none; }
     .hero-caption { margin: 0.75rem 0 0; font-size: 0.9rem; }
+    .home-intro { margin-top: 1.75rem; }
     .section.first { padding-top: 2rem; }
   }
 </style>

@@ -2,7 +2,8 @@
 title: "BankVista Mankato"
 category: Commercial
 status: Completed
-order: 20
+services: ["Commercial & Workplace"]
+order: 95
 cover: /images/projects/bankvista-mankato/01.jpg
 gallery:
   - /images/projects/bankvista-mankato/02.jpg

@@ -2,6 +2,7 @@
 title: "GoKart Rumble"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 180
 cover: /images/projects/gokart-rumble/01.jpg
 gallery:

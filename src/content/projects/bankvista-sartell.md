@@ -2,6 +2,7 @@
 title: "BankVista Sartell"
 category: Collaboration
 status: Completed
+services: ["Commercial & Workplace"]
 order: 280
 cover: /images/projects/bankvista-sartell/01.jpg
 gallery:

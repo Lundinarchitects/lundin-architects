@@ -2,7 +2,8 @@
 title: "Velero Azul"
 category: Residential
 status: Completed
-order: 40
+services: ["Custom Homes", "Lake Homes & Cabins"]
+order: 20
 cover: /images/projects/velero-azul/01.jpg
 gallery:
   - /images/projects/velero-azul/02.jpg

@@ -2,7 +2,8 @@
 title: "Primary Bath Rebirth"
 category: Residential
 status: Completed
-order: 70
+services: ["Additions & Remodeling"]
+order: 145
 cover: /images/projects/primary-bath-rebirth/01.jpg
 gallery:
   - /images/projects/primary-bath-rebirth/02.jpg

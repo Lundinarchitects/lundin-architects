@@ -2,6 +2,7 @@
 title: "Brownson PLLC Law Firm"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 160
 cover: /images/projects/brownson-pllc-law-firm/01.jpg
 gallery:

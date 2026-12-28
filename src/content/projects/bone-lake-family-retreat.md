@@ -1,6 +1,7 @@
 ---
 title: "Bone Lake Family Retreat"
 status: In progress
+services: ["Lake Homes & Cabins"]
 order: 270
 cover: /images/projects/bone-lake-family-retreat/01.jpg
 gallery:

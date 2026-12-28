@@ -2,6 +2,7 @@
 title: "St Paul Kitchen"
 category: Residential
 status: Completed
+services: ["Additions & Remodeling"]
 order: 150
 cover: /images/projects/st-paul-kitchen/01.jpg
 gallery:

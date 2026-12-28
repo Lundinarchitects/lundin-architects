@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { servicesPage, services } from '../data/services';
+import site from '../data/site.json';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.status === 'Completed')
+  .sort((a, b) => a.data.order - b.data.order);
+// Three examples per service, without repeating a project across sections.
+// Projects tagged with a single service are picked first for that service.
+const used = new Set<string>();
+const examplesFor = Object.fromEntries(
+  services.map((s) => {
+    const tagged = projects.filter((p) => (p.data.services ?? []).includes(s.title));
+    const fresh = tagged
+      .filter((p) => !used.has(p.id))
+      .sort((a, b) => (a.data.services?.length ?? 0) - (b.data.services?.length ?? 0) || a.data.order - b.data.order);
+    const picks = [...fresh, ...tagged.filter((p) => used.has(p.id))].slice(0, 3);
+    picks.forEach((p) => used.add(p.id));
+    return [s.title, picks];
+  })
+);
+const examples = (title: string) => examplesFor[title] ?? [];
+---
+<Base
+  fullTitle="Architectural Services: Custom Homes, Lake Homes & Remodeling | Lundin Architects"
+  description="Custom homes, lake homes and cabins, additions and remodels, and commercial work by Lundin Architects of Minneapolis, serving Minnesota and Wisconsin."
+>
+  <section class="services-head">
+    <div class="eyebrow">Services</div>
+    <h1>{servicesPage.headline}</h1>
+    <p class="lead">{servicesPage.intro}</p>
+    <nav class="service-index" aria-label="Services on this page">
+      {services.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </nav>
+  </section>
+
+  {services.map((s) => {
+    const work = examples(s.title);
+    return (
+      <section class="section service" id={s.id}>
+        <div class="two-col">
+          <h2>{s.title}</h2>
+          <div class="prose">
+            {s.text.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        {work.length > 0 && (
+          <div class="grid service-work">
+            {work.map((p) => <ProjectCard project={p} />)}
+          </div>
+        )}
+      </section>
+    );
+  })}
+
+  <section class="section">
+    <div class="eyebrow">How we work</div>
+    <ol class="process">
+      {servicesPage.process.map((step, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{step.title}</h3>
+          <p class="muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section cta">
+    <p class="statement">{site.contactHeadline}</p>
+    <p class="muted">{site.serviceArea}</p>
+    <p class="more"><a href="/contact">Start a conversation <span class="arrow">→</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .services-head { padding: 2.5rem 0 3.5rem; }
+  .services-head h1 { max-width: 20ch; }
+  .lead { font-size: 1.15rem; max-width: 60ch; color: #333; }
+  .service-index { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .service-index a { border: 1px solid var(--line); border-radius: 99px; padding: 0.45rem 1rem; font-size: 0.85rem; color: var(--muted); }
+  .service-index a:hover { border-color: var(--fg); color: var(--fg); }
+  .service { scroll-margin-top: 1rem; }
+  .service h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; letter-spacing: -0.02em; }
+  .service-work { margin-top: 2.5rem; }
+  .process { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .process .num { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .process h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .process p { font-size: 0.95rem; margin: 0; }
+  .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; margin-bottom: 0.75rem; }
+  @media (max-width: 700px) { .services-head { padding: 1.25rem 0 2rem; } }
+</style>

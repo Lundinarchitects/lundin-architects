@@ -1,0 +1,47 @@
+{
+  "headline": "Architecture shaped by place and by the people who live there.",
+  "intro": "Lundin Architects designs distinctive homes and retreats across Minnesota and Wisconsin, along with a select range of commercial work. Every project begins with listening and with understanding the site: its landscape, topography, light, views and natural character.",
+  "services": [
+    {
+      "id": "custom-homes",
+      "title": "Custom Homes",
+      "short": "custom homes",
+      "text": [
+        "New homes designed around the people who will live in them and the land they sit on. Before shaping a plan, we study the site's light, views, approach and topography, and look for the qualities that make it unique.",
+        "We bring together the right consultants and builders from the start, so design quality and budget stay part of the same conversation all the way through construction."
+      ]
+    },
+    {
+      "id": "lake-homes-cabins",
+      "title": "Lake Homes & Cabins",
+      "short": "lake homes & cabins",
+      "text": [
+        "Homes and retreats on the water, shaped by shoreline, topography and views. Lake sites often come with narrow lots, grade changes and setback rules. We treat those constraints as the starting point for privacy, outdoor living and a strong connection between inside and out.",
+        "From year-round lake houses to weekend cabins, the goal is the same: a place that belongs to its setting and makes the most of every season."
+      ]
+    },
+    {
+      "id": "additions-remodeling",
+      "title": "Additions & Remodeling",
+      "short": "additions & remodels",
+      "text": [
+        "Thoughtful changes to existing homes, from a kitchen or primary bath to a whole-house renovation or addition. Sometimes a small, well-placed addition is all a home needs to open up to light and function.",
+        "We look for ways to improve daylight, flow and storage while respecting, and often strengthening, the character of the original house."
+      ]
+    },
+    {
+      "id": "commercial",
+      "title": "Commercial & Workplace",
+      "short": "commercial work",
+      "text": [
+        "Banks, offices, showrooms and wellness spaces designed to express a client's brand and support the people who use them every day, with the same attention to materials, light and detail as our residential work."
+      ]
+    }
+  ],
+  "process": [
+    { "title": "Listen", "text": "We start by understanding you, your priorities, and the opportunities and limits of your site." },
+    { "title": "Explore", "text": "We test ideas, ask questions and challenge assumptions to find solutions that may not be obvious at first." },
+    { "title": "Design", "text": "We develop the design with the right consultants and builders, balancing vision with budget and the realities of construction." },
+    { "title": "Build", "text": "We guide the project from its earliest ideas to its completed form." }
+  ]
+}

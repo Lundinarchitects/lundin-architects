@@ -3,11 +3,19 @@
   "legalName": "Lundin Architects LLC",
   "tagline": "Architecture Rooted in Place.",
   "taglineSub": "Designed for Living.",
+  "homeIntroLine": "A Minneapolis architecture practice designing custom homes, lake homes and cabins, additions and remodels across Minnesota and Wisconsin.",
   "phone": "(612) 616-7015",
   "email": "info@lundinarchitects.com",
   "address": "1940 E River Terrace, Minneapolis, MN 55414",
   "principal": "Rick Lundin, AIA",
   "portrait": "/images/about/rick-lundin.jpg",
+  "seoTitle": "Lundin Architects | Residential Architect Minneapolis, MN",
+  "seoDescription": "Minneapolis residential architect designing modern custom homes, lake houses, cabins, additions and thoughtful remodels across Minnesota and Wisconsin.",
+  "serviceArea": "Based in Minneapolis and designing homes across Minnesota and Wisconsin.",
+  "areaServed": [
+    "Minnesota",
+    "Wisconsin"
+  ],
   "statement": "We believe great architecture doesn’t simply sit on a site. It belongs to it.",
   "aboutHeadline": "Thoughtful Architecture. Meaningful Places.",
   "aboutIntro": [

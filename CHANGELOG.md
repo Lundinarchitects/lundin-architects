@@ -1,0 +1,22 @@
+# Change log
+
+## 2026-12-28 · SEO pass (from the ChatGPT audit, decisions by Rick and Anders)
+**Done**
+- Home Google title "Lundin Architects | Residential Architect Minneapolis, MN" and description; unique titles and descriptions on every page.
+- Business details for Google (structured data): name, address, phone, email, principal, founded 2009, serves Minnesota and Wisconsin.
+- Short intro line under the home photo; "Selected residential work" now leads with exteriors (Velero Azul, Prairie, Nordic Balsam, Ridgeview, Modern Residence, Lake Washington).
+- Lake Washington Home: main photo changed to the dusk exterior (was the living room).
+- New Services page (Custom Homes, Lake Homes & Cabins, Additions & Remodeling, Commercial & Workplace) with project examples, "How we work", and a contact prompt. Added to the menu.
+- Each project tagged with its service(s); project pages link to their service section.
+- Written descriptions (alt text) for all 385 project photos.
+- Service area line on the Contact page.
+
+**Needs Rick's approval**
+- Services page copy (drafted from the firm's own language; no new facts claimed).
+- Lake Washington Home has no service tag (not clear whether it's a new home or a remodel).
+- Project descriptions that open with a sub-heading (e.g. Primary Bath Rebirth) read slightly awkwardly in Google; edit the first sentence in the editor to fix.
+- Awards wording on About confirmed as written (Dec 28).
+
+**Launch-day items from the audit**
+- Google Business Profile exists: update its website link and add project photos.
+- Submit sitemap in Google Search Console; turn on visitor stats.

@@ -2,6 +2,7 @@
 title: "Chamilia"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 120
 cover: /images/projects/chamilia/01.jpg
 gallery:

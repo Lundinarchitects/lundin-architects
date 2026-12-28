@@ -1,6 +1,7 @@
 ---
 title: "Modern on a Narrow Lake Lot"
 status: In progress
+services: ["Custom Homes", "Lake Homes & Cabins"]
 order: 80
 cover: /images/projects/modern-on-a-narrow-lake-lot/01.jpg
 gallery:

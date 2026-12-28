@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { photoAlt } from '../lib/photos';
 const tel = site.phone.replace(/[^0-9]/g, '');
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
 const photos = (site.contactPhotos ?? []).filter(Boolean);
@@ -10,12 +11,13 @@ const photoName = (src: string) =>
     .replace(/-/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
 ---
-<Base title="Contact">
+<Base title="Contact" description={`Contact Lundin Architects, a Minneapolis residential architect serving Minnesota and Wisconsin. Call ${site.phone} or email ${site.email}.`}>
   <section class="contact">
     <div class="contact-text">
       <div class="eyebrow">Contact</div>
       <h1>{site.contactHeadline}</h1>
       <p class="muted">{site.contactText}</p>
+      <p class="area">{site.serviceArea}</p>
       <ul class="list contact-list">
         <li><span class="muted">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><span class="muted">Phone</span><a href={`tel:${tel}`}>{site.phone}</a></li>
@@ -33,7 +35,7 @@ const photoName = (src: string) =>
           <img
             class={i === 0 ? 'on' : ''}
             src={src}
-            alt={photoName(src)}
+            alt={photoAlt(src, photoName(src))}
             loading={i === 0 ? 'eager' : 'lazy'}
             decoding="async"
           />
@@ -69,6 +71,7 @@ const photoName = (src: string) =>
   .contact { display: grid; gap: 3rem; padding: 3rem 0 2rem; align-items: start; }
   @media (min-width: 960px) { .contact { grid-template-columns: 5fr 6fr; gap: 5rem; } }
   .contact h1 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 14ch; }
+  .area { font-size: 0.95rem; }
   .contact-list { margin: 2.5rem 0; }
   .contact-list li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
   .contact-list a:hover { color: var(--muted); }

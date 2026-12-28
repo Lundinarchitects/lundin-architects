@@ -2,6 +2,7 @@
 title: "Modern Transformation"
 category: Collaboration
 status: Completed
+services: ["Lake Homes & Cabins", "Additions & Remodeling"]
 order: 290
 cover: /images/projects/modern-transformation/01.jpg
 gallery:

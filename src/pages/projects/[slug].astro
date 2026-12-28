@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { readFileSync } from 'node:fs';
 import { imageSize } from 'image-size';
+import { photoAlt } from '../../lib/photos';
+import { serviceById } from '../../data/services';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -35,8 +37,27 @@ const facts = [
 ].filter(([, v]) => v);
 const hasBody = (project.body ?? '').trim().length > 0;
 const nextImg = next.data.cover ?? next.data.gallery[0];
+const alts = photos.map((src, i) => photoAlt(src, d.title, i));
+const services = (d.services ?? []).map(serviceById).filter(Boolean);
+
+// Search title and description, unique to each project
+const kind = d.category === 'Commercial' ? 'Commercial Architecture' : 'Residential Architecture';
+const seoTitle = `${d.title} | ${kind} | Lundin Architects`;
+const plain = (project.body ?? '').replace(/[#*_>`\[\]]/g, '').replace(/\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+// Skip heading-style openers such as "Velero Azul: Modern Lakeside Living:" so the description starts with a sentence
+const body = plain.replace(/^(?:[^.:!?]{1,70}:\s*){1,2}/, '');
+const clip = (t: string, n = 155) => {
+  if (t.length <= n) return t;
+  const cut = t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:\s]+$/, '');
+  const lastStop = cut.lastIndexOf('. ');
+  // end on a full sentence when one fits, otherwise trail off
+  return lastStop > 80 ? cut.slice(0, lastStop + 1) : /[.!?]$/.test(cut) ? cut : cut + '…';
+};
+const seoDescription = body
+  ? clip(body)
+  : `${d.title}, ${(d.category ?? 'an architecture').toLowerCase()} project by Lundin Architects, a Minneapolis architecture practice working across Minnesota and Wisconsin.`;
 ---
-<Base title={d.title}>
+<Base fullTitle={seoTitle} description={seoDescription}>
   <header class="project-head">
     <a class="eyebrow back" href="/projects"><span class="arrow">←</span> Projects</a>
     <h1>{d.title}</h1>
@@ -45,7 +66,7 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
 
   {/* Desktop: original layout, large main photo then the photo grid below the text */}
   {photos.length > 0 && (
-    <button class="photo hero-photo desktop-only" data-index="0"><img src={photos[0]} alt={d.title} /></button>
+    <button class="photo hero-photo desktop-only" data-index="0"><img src={photos[0]} alt={alts[0]} /></button>
   )}
 
   {photos.length > 0 ? (
@@ -55,7 +76,7 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
           {photos.map((src, i) => (
             <figure class="slide" aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`}>
               <button class="photo" data-index={i} aria-label="View full screen">
-                <img class={portrait[i] ? 'portrait' : undefined} src={src} alt={`${d.title}, photo ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                <img class={portrait[i] ? 'portrait' : undefined} src={src} alt={alts[i]} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
               </button>
             </figure>
           ))}
@@ -96,6 +117,11 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
           </ul>
         </>
       )}
+      {services.length > 0 && (
+        <p class="service-links">
+          {services.map((sv) => <a href={`/services#${sv!.id}`}>More {sv!.short} <span class="arrow">→</span></a>)}
+        </p>
+      )}
     </aside>
     <div class="prose">
       {hasBody ? <Content /> : <p class="muted">Project description coming soon.</p>}
@@ -105,7 +131,7 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
   {photos.length > 1 && (
     <div class="gallery desktop-only">
       {photos.slice(1).map((src, i) => (
-        <button class="photo" data-index={i + 1}><img src={src} alt={`${d.title}, photo ${i + 2}`} loading="lazy" /></button>
+        <button class="photo" data-index={i + 1}><img src={src} alt={alts[i + 1]} loading="lazy" /></button>
       ))}
     </div>
   )}

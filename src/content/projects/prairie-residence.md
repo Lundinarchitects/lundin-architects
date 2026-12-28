@@ -2,7 +2,8 @@
 title: "Prairie Residence"
 category: Residential
 status: Completed
-order: 50
+services: ["Custom Homes"]
+order: 30
 cover: /images/projects/prairie-residence/01.jpg
 gallery:
   - /images/projects/prairie-residence/02.jpg

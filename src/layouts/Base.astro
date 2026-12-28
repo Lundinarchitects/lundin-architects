@@ -4,19 +4,42 @@ import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 
 interface Props {
-  title?: string;
+  title?: string;       // short page name, shown as "<title> | Lundin Architects"
+  fullTitle?: string;   // complete title tag, used as-is
   description?: string;
 }
-const defaultDescription = `${site.tagline} ${site.taglineSub} ${site.legalName}, the Minneapolis architecture studio of ${site.principal}.`;
-const { title, description = defaultDescription } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const { title, fullTitle, description = site.seoDescription } = Astro.props;
+const pageTitle = fullTitle ?? (title ? `${title} | ${site.name}` : site.seoTitle);
 const path = Astro.url.pathname;
 // Link previews (texts, Slack, LinkedIn, Facebook). Needs a full web address.
 const siteUrl = Astro.site ?? new URL('https://lundinarchitects.com');
 const pageUrl = new URL(path, siteUrl).href;
 const shareImage = new URL('/og-image.jpg', siteUrl).href;
+
+// Business details for Google (structured data). Only facts the firm has confirmed.
+const [street, city, stateZip] = site.address.split(',').map((x) => x.trim());
+const [region, postalCode] = (stateZip ?? '').split(' ');
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${siteUrl.origin}/#firm`,
+  name: site.legalName,
+  alternateName: site.name,
+  description: site.seoDescription,
+  url: siteUrl.origin + '/',
+  image: shareImage,
+  logo: new URL('/brand/la-square.png', siteUrl).href,
+  telephone: site.phone,
+  email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: region, postalCode, addressCountry: 'US' },
+  areaServed: site.areaServed.map((name: string) => ({ '@type': 'State', name })),
+  founder: { '@type': 'Person', name: 'Richard C. Lundin', honorificSuffix: 'AIA', jobTitle: 'Principal Architect' },
+  foundingDate: '2009',
+  knowsAbout: ['Residential architecture', 'Custom homes', 'Lake homes and cabins', 'Home additions and remodeling', 'Commercial interiors'],
+};
 const nav = [
   { href: '/projects', label: 'Projects' },
+  { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -46,6 +69,7 @@ const nav = [
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
   </head>
   <body>
     <header class="site-header">

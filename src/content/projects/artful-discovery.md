@@ -2,6 +2,7 @@
 title: "Artful Discovery"
 category: Residential
 status: Completed
+services: ["Additions & Remodeling"]
 order: 190
 cover: /images/projects/artful-discovery/01.jpg
 gallery:

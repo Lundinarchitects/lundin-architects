@@ -2,6 +2,7 @@
 title: "Auto Source"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 200
 cover: /images/projects/auto-source/01.jpg
 gallery:

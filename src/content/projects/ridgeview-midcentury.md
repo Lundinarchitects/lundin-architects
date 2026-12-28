@@ -2,7 +2,8 @@
 title: "Ridgeview Midcentury"
 category: Residential
 status: Completed
-order: 60
+services: ["Custom Homes"]
+order: 50
 cover: /images/projects/ridgeview-midcentury/01.jpg
 gallery:
   - /images/projects/ridgeview-midcentury/02.jpg

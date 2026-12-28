@@ -2,6 +2,7 @@
 title: "Schall Executive Search"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 230
 cover: /images/projects/schall-executive-search/01.jpg
 gallery:

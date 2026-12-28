@@ -2,6 +2,7 @@
 title: "Long Lake Zen"
 category: Residential
 status: Completed
+services: ["Additions & Remodeling"]
 order: 130
 cover: /images/projects/long-lake-zen/01.jpg
 gallery:

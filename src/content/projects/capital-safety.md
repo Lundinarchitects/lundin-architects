@@ -2,6 +2,7 @@
 title: "Capital Safety"
 category: Commercial
 status: Completed
+services: ["Commercial & Workplace"]
 order: 170
 cover: /images/projects/capital-safety/01.jpg
 gallery:

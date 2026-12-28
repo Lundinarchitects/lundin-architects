@@ -6,7 +6,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const filters = ['All', 'Residential', 'Commercial', 'Collaboration', 'In progress'];
 ---
-<Base title="Projects">
+<Base fullTitle="Projects: Custom Homes, Lake Homes, Remodels & Commercial | Lundin Architects" description="Selected work by Lundin Architects: custom homes, lake homes and cabins, additions and remodels, and commercial projects across Minnesota and Wisconsin.">
   <h1>Projects</h1>
   <div class="filters">
     {filters.map((f, i) => <button class={i === 0 ? 'on' : ''} data-filter={f}>{f}</button>)}

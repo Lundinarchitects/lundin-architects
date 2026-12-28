@@ -2,7 +2,8 @@
 title: "Nordic Balsam Lake Cabin"
 category: Residential
 status: Completed
-order: 30
+services: ["Custom Homes", "Lake Homes & Cabins"]
+order: 40
 cover: /images/projects/nordic-balsam-lake-cabin-new/01.jpg
 gallery:
   - /images/projects/nordic-balsam-lake-cabin-new/02.jpg
