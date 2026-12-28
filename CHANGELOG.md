@@ -29,3 +29,9 @@
 ## 2026-12-28 · Logo and accent changed to blue
 - LA logo recolored from green #99CC00 to blue #53AADE (header logo, square logo, link-preview image).
 - Every green accent on the site (nav underline, arrows, award lines, lightbox hover) now uses #53AADE.
+
+## 2026-12-28 · About page: full intro and Recognition with logos
+- Full three-paragraph intro next to Rick's portrait (from his text). Our Approach, How we work, top photo and Selected work removed.
+- Recognition grouped by who gave the award, each with a round logo: AIA Minnesota (Young Architects Citation, Honor Award, RAVE Award), Minneapolis–St. Paul Business Journal (40 Under 40), Star Tribune (Home of the Month Award).
+- "Featured in" lists all 14 publications from the old site.
+- Needs Rick's OK: Star Tribune Home of the Month Award (not on the old site). Old-site awards not shown yet: second Honor Award (Schall Residence 1993), Metal Architecture Honorable Mention 2000, Honors Thesis Award (U of M), Evanston Public Library competition runner-up 1991.

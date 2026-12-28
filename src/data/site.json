@@ -18,38 +18,60 @@
   ],
   "statement": "We believe great architecture doesn’t simply sit on a site. It belongs to it.",
   "aboutHeadline": "Thoughtful Architecture. Meaningful Places.",
-  "aboutIntro": "Lundin Architects is a Minneapolis-based architecture practice led by Richard C. Lundin, AIA. With more than 30 years of professional experience, Rick brings a thoughtful, collaborative, and resourceful approach to the design of distinctive residential and commercial environments, beginning with the people who will live and work there and the inherent value of each site.",
+  "aboutIntro": [
+    "Lundin Architects is a Minneapolis-based architecture practice led by Richard C. Lundin, AIA. With more than 30 years of professional experience, Rick brings a thoughtful, collaborative, and resourceful approach to the design of distinctive residential and commercial environments.",
+    "We believe the best architecture begins with understanding. Understanding the people who will inhabit a space, the qualities and opportunities of a particular site, and the aspirations that bring a project to life. Every client, every property, and every project presents a different set of possibilities. Our role is to recognize those opportunities and translate them into thoughtful design solutions that are both meaningful and enduring.",
+    "Our work is grounded in the belief that architecture should respond to its surroundings rather than simply occupy them. We look for ways to realize the inherent value of a site — its landscape, topography, light, views, and natural character — while creating a strong connection between interior and exterior spaces. Through the careful use of materials, proportion, light, and spatial relationships, we seek to create places that feel authentic to their setting and personal to the people who live and work in them."
+  ],
   "awards": [
     {
       "name": "Young Architects Citation",
-      "from": "AIA Minnesota"
+      "from": "AIA Minnesota",
+      "logo": "/brand/awards/aia.png"
     },
     {
       "name": "Honor Award",
-      "from": "AIA Minnesota"
+      "from": "AIA Minnesota",
+      "logo": "/brand/awards/aia.png"
     },
     {
       "name": "Residential Architects Vision and Excellence (RAVE) Award",
-      "from": "MSAIA"
+      "from": "AIA Minnesota",
+      "logo": "/brand/awards/aia.png"
     },
     {
       "name": "40 Under 40",
-      "from": "Minneapolis–St. Paul Business Journal"
+      "from": "Minneapolis–St. Paul Business Journal",
+      "logo": "/brand/awards/msp-business-journal.png"
+    },
+    {
+      "name": "Home of the Month Award",
+      "from": "Star Tribune",
+      "logo": "/brand/awards/star-tribune.png"
     }
   ],
   "publications": [
     "Architecture Minnesota",
-    "Midwest Home",
+    "Minnesota Business",
+    "Star Tribune",
+    "Minneapolis–St. Paul Business Journal",
     "Home Magazine",
-    "Trends",
-    "Minneapolis–St. Paul Magazine"
+    "Metal Architecture",
+    "Midwest Home",
+    "Minneapolis–St. Paul Magazine",
+    "Kitchen Trends",
+    "Bathroom Trends",
+    "Home and Architectural Trends",
+    "Custom Home Magazine",
+    "Stone World",
+    "Custom Kitchen and Bath Planner"
   ],
   "contactHeadline": "Every project begins with listening.",
   "contactText": "We value the knowledge our clients bring to the process and believe their ideas, experiences, and priorities are essential to a successful outcome. Tell us about your site, your plans, and how you want to live.",
   "contactPhotos": [
     "/images/projects/prairie-residence/01.jpg",
     "/images/projects/red-cedar-lake-home/01.jpg",
-    "/images/projects/nordic-balsam-lake-cabin-new/01.jpg",
+    "/images/projects/prairie-residence/01.jpg",
     "/images/projects/velero-azul/01.jpg",
     "/images/projects/ridgeview-midcentury/01.jpg",
     "/images/projects/modern-residence/01.jpg"

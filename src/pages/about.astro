@@ -1,6 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+
+const intro = [].concat(site.aboutIntro ?? []);
+const [lead, ...rest] = intro;
+
+// Group awards by who gave them, in the order they're listed
+const groups = [];
+for (const a of site.awards ?? []) {
+  let g = groups.find((x) => x.from === a.from);
+  if (!g) groups.push((g = { from: a.from, logo: '', names: [] }));
+  if (!g.logo && a.logo) g.logo = a.logo;
+  g.names.push(a.name);
+}
 ---
 <Base
   fullTitle="About Rick Lundin, AIA | Lundin Architects, Minneapolis"
@@ -11,31 +23,39 @@ import site from '../data/site.json';
     <h1>{site.aboutHeadline}</h1>
   </section>
 
+
   <div class="about-intro">
     {site.portrait
       ? <img class="portrait" src={site.portrait} alt={`${site.principal}, principal of Lundin Architects`} />
       : <div class="ph portrait-ph">Portrait coming soon</div>}
-    <p class="summary">{site.aboutIntro}</p>
+    <div class="intro-text">
+      {lead && <p class="lead">{lead}</p>}
+      {rest.map((p) => <p>{p}</p>)}
+    </div>
   </div>
 
-  <section class="section">
-    <div class="eyebrow">Recognition</div>
-    <ul class="awards">
-      {site.awards.map((a) => (
-        <li class="award">
-          <span class="award-name">{a.name}</span>
-          <span class="award-from">{a.from}</span>
-        </li>
+
+  <section class="section split">
+    <h2 class="eyebrow">Recognition</h2>
+    <div class="recognition">
+      {groups.map((g) => (
+        <div class="rec-group">
+          {g.logo
+            ? <img class="rec-logo" src={g.logo} alt={`${g.from} logo`} />
+            : <span class="rec-logo rec-logo-ph" aria-hidden="true">{g.from.split(/[\s–-]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 4)}</span>}
+          <h3>{g.from}</h3>
+          <ul>{g.names.map((n) => <li>{n}</li>)}</ul>
+        </div>
       ))}
-    </ul>
+    </div>
   </section>
 
-  <section class="section press">
-    <div class="eyebrow">Work featured in</div>
-    <ul class="publications">
-      {site.publications.map((p) => <li>{p}</li>)}
-    </ul>
-  </section>
+  {site.publications?.length > 0 && (
+    <section class="section split">
+      <h2 class="eyebrow">Featured in</h2>
+      <ul class="publications">{site.publications.map((p) => <li>{p}</li>)}</ul>
+    </section>
+  )}
 
   <section class="section closing">
     <p class="statement">{site.statement}</p>
@@ -47,36 +67,47 @@ import site from '../data/site.json';
   .about-head { padding: 2.5rem 0 2.5rem; }
   .about-head h1 { max-width: 20ch; }
 
+
   .about-intro { display: grid; gap: 2.5rem; align-items: start; padding-bottom: 4.5rem; }
   @media (min-width: 860px) { .about-intro { grid-template-columns: 240px 1fr; gap: 5rem; } }
   .portrait { width: 100%; max-width: 240px; filter: grayscale(1); }
   .portrait-ph { aspect-ratio: 4 / 5; max-width: 240px; }
-  .summary { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 38ch; margin: 0; }
+  .intro-text { max-width: 44rem; }
+  .intro-text p { font-size: 1.05rem; line-height: 1.65; color: #333; margin: 0 0 1.2rem; }
+  .intro-text .lead { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--fg); margin-bottom: 1.75rem; }
 
-  /* Awards: one card each, thin blue line on top */
-  .awards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(4, 1fr); }
-  .award {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem;
-    min-height: 200px; padding: 1.6rem 1.5rem 1.4rem;
-    background: #f6f6f4; border-top: 2px solid var(--accent);
-  }
-  .award-name { font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.2; letter-spacing: -0.015em; }
-  .award-from { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  /* Label on the left, content on the right */
+  .split { display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .split { grid-template-columns: 240px 1fr; gap: 5rem; } }
+  .split h2.eyebrow { margin: 0.35rem 0 0; }
+  .split-text { max-width: 44rem; }
+  .split-text p { font-size: 1.05rem; line-height: 1.65; color: #333; margin: 0 0 1.2rem; }
+  .split-text p:last-child { margin-bottom: 0; }
 
-  /* Publications: one quiet row of names */
-  .publications { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2.75rem; }
-  .publications li { font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: -0.01em; color: #333; }
+  /* Recognition: grouped text columns */
+  .recognition { display: grid; gap: 2.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .rec-logo { display: block; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; }
+  .rec-logo[src*="star-tribune"] { box-shadow: inset 0 0 0 1px var(--line); outline: 1px solid var(--line); outline-offset: -1px; }
+  .rec-logo-ph { width: 76px; }
+  .rec-logo-ph { border-radius: 50%; background: #f1f1ef; color: #888; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; letter-spacing: 0.04em; }
+  .publications { list-style: none; padding: 0; margin: 0; columns: 3 200px; column-gap: 3rem; }
+  .publications li { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.85rem; break-inside: avoid; }
+  .rec-group h3 { font-size: 0.85rem; font-weight: 400; color: var(--muted); margin: 0 0 1.1rem; line-height: 1.35; }
+  .rec-group ul { list-style: none; padding: 0; margin: 0; }
+  .rec-group li { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.85rem; }
 
   .closing { padding-bottom: 2rem; }
   .statement { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; }
 
-  @media (max-width: 1000px) { .awards { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 700px) {
     .about-head { padding: 1.25rem 0 1.5rem; }
-    .about-intro { padding-bottom: 2.5rem; gap: 1.5rem; }
+          .about-intro { padding-bottom: 2.5rem; gap: 1.5rem; }
     .portrait { max-width: 180px; }
-    .award { min-height: 160px; gap: 1.75rem; padding: 1.25rem 1.1rem 1.1rem; }
-    .publications { gap: 0.5rem 1.75rem; }
+    .recognition { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+    .rec-group li { font-size: 1rem; }
+    .rec-logo { width: 60px; height: 60px; }
+    .rec-logo-ph { width: 60px; }
+    .publications { columns: 2; column-gap: 1.5rem; }
+    .publications li { font-size: 1rem; }
   }
-  @media (max-width: 420px) { .awards { grid-template-columns: 1fr; } .award { min-height: 0; } }
 </style>
