@@ -47,5 +47,5 @@
 
 ## 2026-12-28 · Home page six
 - Bone Lake Family Retreat (order 60) and Modern on a Narrow Lake Lot (order 70, now categorized Residential) replace Modern Residence (now 80) and Lake Washington Home (now 85) in the home page's selected work.
-- Needs Rick's OK: Modern on a Narrow Lake Lot is still marked "In progress".
+- Modern on a Narrow Lake Lot marked Completed (was "In progress").
 - Bone Lake Family Retreat main photo back to the dusk view (photo 005).
